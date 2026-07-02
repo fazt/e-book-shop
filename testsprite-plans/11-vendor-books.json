@@ -1,0 +1,18 @@
+{
+  "projectId": "86cc5486-bd1a-4f93-b8e3-cbfd214b5a3e",
+  "type": "frontend",
+  "name": "Login vendedor accede al panel de mis libros",
+  "description": "Un vendedor autenticado puede ver su listado de libros publicados en el dashboard.",
+  "priority": "p1",
+  "planSteps": [
+    { "type": "action", "description": "Navigate to the login page" },
+    { "type": "action", "description": "Enter vendor@demo.com in the email field" },
+    { "type": "action", "description": "Enter password123 in the password field" },
+    { "type": "action", "description": "Submit the login form" },
+    { "type": "action", "description": "Click the 'Mis libros' link in the dashboard sidebar navigation" },
+    {
+      "type": "assertion",
+      "description": "The vendor books page shows the heading 'Mis libros', a button to create a new book, and a data table listing at least one published book with title, category, price and status columns"
+    }
+  ]
+}

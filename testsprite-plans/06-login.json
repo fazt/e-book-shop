@@ -1,0 +1,15 @@
+{
+  "projectId": "86cc5486-bd1a-4f93-b8e3-cbfd214b5a3e",
+  "type": "frontend",
+  "name": "Login de comprador redirige a la biblioteca personal",
+  "planSteps": [
+    { "type": "action", "description": "Navigate to the login page" },
+    { "type": "action", "description": "Enter buyer@demo.com in the email field" },
+    { "type": "action", "description": "Enter password123 in the password field" },
+    { "type": "action", "description": "Submit the login form" },
+    {
+      "type": "assertion",
+      "description": "The browser lands on the buyer library page under /dashboard/library and the main content area shows a library heading or owned e-books section for the logged-in buyer account"
+    }
+  ]
+}

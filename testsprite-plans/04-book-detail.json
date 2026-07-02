@@ -1,0 +1,13 @@
+{
+  "projectId": "86cc5486-bd1a-4f93-b8e3-cbfd214b5a3e",
+  "type": "frontend",
+  "name": "Detalle de libro muestra portada, precio y botón comprar",
+  "planSteps": [
+    { "type": "action", "description": "Navigate to the books catalog page" },
+    { "type": "action", "description": "Open the first book card from the catalog grid" },
+    {
+      "type": "assertion",
+      "description": "The book detail page shows the book title as a prominent heading, a formatted price, a description paragraph, and a 'Comprar ahora' purchase button in the product details panel"
+    }
+  ]
+}

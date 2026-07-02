@@ -1,0 +1,12 @@
+{
+  "projectId": "86cc5486-bd1a-4f93-b8e3-cbfd214b5a3e",
+  "type": "frontend",
+  "name": "Catálogo lista e-books con portada y precio",
+  "planSteps": [
+    { "type": "action", "description": "Navigate to the books catalog page" },
+    {
+      "type": "assertion",
+      "description": "The page heading reads 'Catálogo de e-books' and the main grid shows at least one book card with a visible title and formatted price"
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+@layer base {
+  :root {
+    /* Folio — cool paper white */
+    --background: 220 33% 98%;
+    --foreground: 225 27% 14%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 225 27% 14%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 225 27% 14%;
+
+    /* Violet — digital ink glow */
+    --primary: 245 54% 56%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 222 22% 93%;
+    --secondary-foreground: 225 27% 14%;
+
+    --muted: 222 22% 93%;
+    --muted-foreground: 225 12% 46%;
+
+    --accent: 40 78% 56%;
+    --accent-foreground: 225 27% 14%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 222 18% 88%;
+    --input: 222 18% 88%;
+    --ring: 245 54% 56%;
+
+    --radius: 0.625rem;
+
+    /* Named brand tokens */
+    --ink: 225 27% 14%;
+    --folio: 220 33% 98%;
+    --margin: 222 22% 93%;
+    --violet: 245 54% 56%;
+    --amber: 40 78% 56%;
+    --sage: 148 16% 49%;
+
+  }
+
+  .dark {
+    --background: 225 27% 9%;
+    --foreground: 220 20% 94%;
+
+    --card: 225 24% 12%;
+    --card-foreground: 220 20% 94%;
+
+    --popover: 225 24% 12%;
+    --popover-foreground: 220 20% 94%;
+
+    --primary: 245 58% 68%;
+    --primary-foreground: 225 27% 9%;
+
+    --secondary: 225 20% 18%;
+    --secondary-foreground: 220 20% 94%;
+
+    --muted: 225 20% 18%;
+    --muted-foreground: 220 12% 58%;
+
+    --accent: 40 78% 56%;
+    --accent-foreground: 225 27% 9%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 225 18% 20%;
+    --input: 225 18% 20%;
+    --ring: 245 58% 68%;
+
+    --ink: 225 27% 9%;
+    --folio: 220 20% 94%;
+    --margin: 225 20% 18%;
+    --violet: 245 58% 68%;
+    --amber: 40 78% 56%;
+    --sage: 148 22% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  h1, h2, h3 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-fraunces), Georgia, serif;
+  }
+
+  .font-body {
+    font-family: var(--font-dm-sans), system-ui, sans-serif;
+  }
+
+  .font-mono-data {
+    font-family: var(--font-jetbrains), ui-monospace, monospace;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .spine-strip {
+    background: repeating-linear-gradient(
+      90deg,
+      hsl(var(--violet)) 0px,
+      hsl(var(--violet)) 3px,
+      hsl(var(--amber)) 3px,
+      hsl(var(--amber)) 7px,
+      hsl(var(--sage)) 7px,
+      hsl(var(--sage)) 10px,
+      hsl(var(--ink)) 10px,
+      hsl(var(--ink)) 13px,
+      hsl(var(--violet) / 0.7) 13px,
+      hsl(var(--violet) / 0.7) 18px,
+      hsl(var(--amber) / 0.8) 18px,
+      hsl(var(--amber) / 0.8) 22px
+    );
+  }
+
+  .folio-surface {
+    @apply bg-card border border-border/60 shadow-sm;
+  }
+
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

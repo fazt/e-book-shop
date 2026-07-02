@@ -1,0 +1,13 @@
+{
+  "projectId": "86cc5486-bd1a-4f93-b8e3-cbfd214b5a3e",
+  "type": "frontend",
+  "name": "Homepage muestra hero editorial y libros destacados",
+  "planSteps": [
+    { "type": "action", "description": "Navigate to the homepage" },
+    { "type": "action", "description": "Scroll down past the hero section to the value-props area" },
+    {
+      "type": "assertion",
+      "description": "The homepage hero panel still shows the headline containing 'Abre un libro' with a primary call-to-action button to explore the catalog, and below it a section titled 'Lectura inmediata, sin complicaciones' displays three feature cards in a horizontal row on desktop (Catálogo curado, Listo en segundos, Pago protegido)"
+    }
+  ]
+}

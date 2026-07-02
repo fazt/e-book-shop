@@ -1,0 +1,21 @@
+{
+  "projectId": "86cc5486-bd1a-4f93-b8e3-cbfd214b5a3e",
+  "type": "frontend",
+  "name": "Checkout autenticado redirige a Stripe con el libro del carrito",
+  "description": "Un comprador logueado con un libro en el carrito es enviado a la página de pago de Stripe al proceder al checkout.",
+  "priority": "p0",
+  "planSteps": [
+    { "type": "action", "description": "Navigate to the login page" },
+    { "type": "action", "description": "Enter buyer@demo.com in the email field" },
+    { "type": "action", "description": "Enter password123 in the password field" },
+    { "type": "action", "description": "Submit the login form" },
+    { "type": "action", "description": "Navigate to the books catalog page" },
+    { "type": "action", "description": "Click the add-to-cart control on the first book card in the catalog grid" },
+    { "type": "action", "description": "Open the shopping cart page from the navbar cart icon" },
+    { "type": "action", "description": "Click the proceed-to-payment button on the cart summary panel" },
+    {
+      "type": "assertion",
+      "description": "The browser navigates to an external Stripe checkout page whose URL contains checkout.stripe.com and the payment form displays the book title from the cart as a line item in the order summary"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "projectId": "86cc5486-bd1a-4f93-b8e3-cbfd214b5a3e",
+  "type": "frontend",
+  "name": "Página de registro muestra formulario de comprador",
+  "planSteps": [
+    { "type": "action", "description": "Navigate to the buyer registration page" },
+    {
+      "type": "assertion",
+      "description": "The registration card shows the title 'Crear cuenta', fields for name, email and password, and a submit button to register"
+    }
+  ]
+}

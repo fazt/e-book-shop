@@ -1,0 +1,12 @@
+{
+  "projectId": "86cc5486-bd1a-4f93-b8e3-cbfd214b5a3e",
+  "type": "frontend",
+  "name": "Carrito vacío muestra estado vacío con enlace al catálogo",
+  "planSteps": [
+    { "type": "action", "description": "Navigate to the shopping cart page with an empty cart" },
+    {
+      "type": "assertion",
+      "description": "The cart page shows the heading 'Tu carrito está vacío', explanatory text about exploring the catalog, and a button or link to view the catalog"
+    }
+  ]
+}

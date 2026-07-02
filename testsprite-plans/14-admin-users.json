@@ -1,0 +1,18 @@
+{
+  "projectId": "86cc5486-bd1a-4f93-b8e3-cbfd214b5a3e",
+  "type": "frontend",
+  "name": "Admin accede a la gestión de usuarios",
+  "description": "El administrador puede listar usuarios registrados en la plataforma.",
+  "priority": "p1",
+  "planSteps": [
+    { "type": "action", "description": "Navigate to the login page" },
+    { "type": "action", "description": "Enter admin@demo.com in the email field" },
+    { "type": "action", "description": "Enter password123 in the password field" },
+    { "type": "action", "description": "Submit the login form" },
+    { "type": "action", "description": "Click the 'Usuarios' link in the dashboard sidebar navigation" },
+    {
+      "type": "assertion",
+      "description": "The users management page shows the heading 'Usuarios' and a data table with at least three rows listing demo accounts including admin, vendor and buyer roles"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "projectId": "86cc5486-bd1a-4f93-b8e3-cbfd214b5a3e",
+  "type": "frontend",
+  "name": "Admin abre página de moderación de libros",
+  "description": "El administrador puede acceder al módulo de moderación de libros pendientes.",
+  "priority": "p2",
+  "planSteps": [
+    { "type": "action", "description": "Navigate to the login page" },
+    { "type": "action", "description": "Enter admin@demo.com in the email field" },
+    { "type": "action", "description": "Enter password123 in the password field" },
+    { "type": "action", "description": "Submit the login form" },
+    { "type": "action", "description": "Click the 'Moderación' link in the dashboard sidebar navigation" },
+    {
+      "type": "assertion",
+      "description": "The moderation page shows the heading 'Moderación de libros' in the main panel, either listing pending books with approve/reject actions or the empty-state message that no books are pending review"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "projectId": "86cc5486-bd1a-4f93-b8e3-cbfd214b5a3e",
+  "type": "frontend",
+  "name": "Comprar sin sesión redirige al login",
+  "planSteps": [
+    { "type": "action", "description": "Navigate to the books catalog page while logged out" },
+    { "type": "action", "description": "Open the first book card from the catalog grid" },
+    { "type": "action", "description": "Click the 'Comprar ahora' button on the book detail page" },
+    {
+      "type": "assertion",
+      "description": "The browser is redirected to the login page with a redirect parameter pointing back to the book detail URL, and the login form with email and password fields is visible"
+    }
+  ]
+}

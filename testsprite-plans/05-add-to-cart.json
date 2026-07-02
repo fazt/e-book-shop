@@ -1,0 +1,14 @@
+{
+  "projectId": "86cc5486-bd1a-4f93-b8e3-cbfd214b5a3e",
+  "type": "frontend",
+  "name": "Agregar libro al carrito desde el catálogo actualiza el contador",
+  "planSteps": [
+    { "type": "action", "description": "Navigate to the books catalog page" },
+    { "type": "action", "description": "Click the add-to-cart control on the first book card in the catalog grid" },
+    { "type": "action", "description": "Open the shopping cart page from the navbar cart icon" },
+    {
+      "type": "assertion",
+      "description": "The cart page heading reads 'Carrito de compras' and lists exactly one line item showing the same book title that was added, with a numeric total greater than zero at the bottom summary"
+    }
+  ]
+}

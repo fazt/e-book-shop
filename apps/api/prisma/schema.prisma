@@ -1,0 +1,147 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  VENDOR
+  BUYER
+}
+
+enum BookStatus {
+  DRAFT
+  PENDING
+  REVIEW
+  PUBLISHED
+  REJECTED
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+enum FileFormat {
+  PDF
+  EPUB
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  role         Role     @default(BUYER)
+  avatarUrl    String?
+  resetToken   String?
+  resetExpires DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  vendorProfile VendorProfile?
+  books         Book[]
+  orders        Order[]
+  library       UserLibrary[]
+}
+
+model VendorProfile {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  storeName   String
+  description String?
+  isApproved  Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Category {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  slug      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  books Book[]
+}
+
+model Book {
+  id          String     @id @default(cuid())
+  title       String
+  slug        String     @unique
+  description String
+  price       Decimal    @db.Decimal(10, 2)
+  coverUrl    String?
+  vendorId    String
+  categoryId  String
+  status      BookStatus @default(DRAFT)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  vendor     User        @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  category   Category    @relation(fields: [categoryId], references: [id])
+  files      BookFile[]
+  orderItems OrderItem[]
+  library    UserLibrary[]
+}
+
+model BookFile {
+  id                 String     @id @default(cuid())
+  bookId             String
+  format             FileFormat
+  cloudinaryPublicId String
+  fileSize           Int?
+  createdAt          DateTime   @default(now())
+
+  book Book @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  @@unique([bookId, format])
+}
+
+model Order {
+  id              String      @id @default(cuid())
+  buyerId         String
+  total           Decimal     @db.Decimal(10, 2)
+  status          OrderStatus @default(PENDING)
+  stripeSessionId String?     @unique
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  buyer  User        @relation(fields: [buyerId], references: [id])
+  items  OrderItem[]
+  library UserLibrary[]
+}
+
+model OrderItem {
+  id      String  @id @default(cuid())
+  orderId String
+  bookId  String
+  price   Decimal @db.Decimal(10, 2)
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  book  Book  @relation(fields: [bookId], references: [id])
+
+  @@unique([orderId, bookId])
+}
+
+model UserLibrary {
+  id          String   @id @default(cuid())
+  userId      String
+  bookId      String
+  orderId     String
+  purchasedAt DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  book  Book  @relation(fields: [bookId], references: [id])
+  order Order @relation(fields: [orderId], references: [id])
+
+  @@unique([userId, bookId])
+}

@@ -1,0 +1,18 @@
+{
+  "projectId": "86cc5486-bd1a-4f93-b8e3-cbfd214b5a3e",
+  "type": "frontend",
+  "name": "Vendedor ve panel de ventas con ingresos totales",
+  "description": "El vendedor demo puede abrir la página de ventas y ver el resumen de ingresos.",
+  "priority": "p1",
+  "planSteps": [
+    { "type": "action", "description": "Navigate to the login page" },
+    { "type": "action", "description": "Enter vendor@demo.com in the email field" },
+    { "type": "action", "description": "Enter password123 in the password field" },
+    { "type": "action", "description": "Submit the login form" },
+    { "type": "action", "description": "Click the 'Mis ventas' link in the dashboard sidebar navigation" },
+    {
+      "type": "assertion",
+      "description": "The sales page heading reads 'Mis ventas' and the revenue summary card labeled 'Ingresos totales' displays a formatted currency amount in the main content panel"
+    }
+  ]
+}

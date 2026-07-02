@@ -1,0 +1,15 @@
+{
+  "projectId": "86cc5486-bd1a-4f93-b8e3-cbfd214b5a3e",
+  "type": "frontend",
+  "name": "Filtro por categoría reduce el catálogo visible",
+  "planSteps": [
+    { "type": "action", "description": "Navigate to the books catalog page" },
+    { "type": "action", "description": "Open the category filter dropdown in the catalog toolbar" },
+    { "type": "action", "description": "Select the 'Tecnología' category from the dropdown options" },
+    { "type": "action", "description": "Wait for the catalog grid to finish reloading after the filter changes" },
+    {
+      "type": "assertion",
+      "description": "The catalog grid shows the book card titled 'El Arte de Programar' with a category badge reading 'Tecnología' in the main results area"
+    }
+  ]
+}

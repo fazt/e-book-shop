@@ -1,0 +1,14 @@
+{
+  "projectId": "86cc5486-bd1a-4f93-b8e3-cbfd214b5a3e",
+  "type": "frontend",
+  "name": "Búsqueda en catálogo filtra resultados por texto",
+  "planSteps": [
+    { "type": "action", "description": "Navigate to the books catalog page" },
+    { "type": "action", "description": "Type 'Programar' into the search input for books" },
+    { "type": "action", "description": "Wait for the catalog grid to finish reloading" },
+    {
+      "type": "assertion",
+      "description": "The catalog results grid shows a book card whose title contains 'Programar' with a visible formatted price in the main catalog area"
+    }
+  ]
+}

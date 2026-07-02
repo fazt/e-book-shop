@@ -1,0 +1,17 @@
+{
+  "projectId": "86cc5486-bd1a-4f93-b8e3-cbfd214b5a3e",
+  "type": "frontend",
+  "name": "Login admin muestra panel con estadísticas del sistema",
+  "description": "El administrador ve el dashboard con tarjetas de métricas globales.",
+  "priority": "p0",
+  "planSteps": [
+    { "type": "action", "description": "Navigate to the login page" },
+    { "type": "action", "description": "Enter admin@demo.com in the email field" },
+    { "type": "action", "description": "Enter password123 in the password field" },
+    { "type": "action", "description": "Submit the login form" },
+    {
+      "type": "assertion",
+      "description": "The admin dashboard main panel shows the heading 'Panel de administración' and a grid of stat cards including Usuarios, Libros publicados and Órdenes pagadas with numeric values in each card"
+    }
+  ]
+}
